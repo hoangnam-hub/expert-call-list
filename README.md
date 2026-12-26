@@ -6,7 +6,8 @@ A panel of experts has weighed the criteria of a decision and a winner has emerg
 
 - how safe the winner is: the average error of the stated weights, in points per expert, below which the winner is certain to stay first;
 - which experts to ask again when there is time for a few more calls;
-- which two criteria to discuss with each of them.
+- whether this list is the best one against all rivals together, and the best list if it is not;
+- which criteria to look at when an expert is asked to confirm the weights.
 
 ## Use it for your own panel
 
@@ -27,7 +28,8 @@ The output begins with
 ```
 Verdict: Germany is best for 71 of 107 experts.
 ...
-Ask these 10 experts again.  If all confirm, the margin grows to 1.96 points.
+Ask these 10 experts again to confirm their complete weights.  If all confirm, the margin grows to 1.96 points.
+Check passed: the list is best against all rivals together.
 ```
 
 For your own panel, replace the two files:
@@ -46,16 +48,18 @@ Numbers with an S are in the supporting information of the article.
 
 | Script | Result |
 |---|---|
-| `run_panel_numbers.py` | margins of both panels, call list, margins after the calls (Tables 4, 5 and S7) |
+| `run_panel_numbers.py` | margins of both panels, call list, margins after the calls (Tables 5, 6 and S7) |
 | `make_figure_1.py` | Figure 1 |
-| `run_callback5.py` | Tables 6 and S2, resampling, size of the panel |
-| `run_callback3.py` | Table 7: run it with `3000 4 94` and with `3000 8 98` (about 5 minutes each) |
-| `run_callback4.py` | Table S1 (partial confirmations) and Table 2 (example with six experts) |
+| `run_verdict.py` | all rivals together: Proposition 1 and the check against complete enumeration, 200 random panels (Section 4.8, Table S8), margins for whole moves, examples with two rivals (Table 4) and with an infinite bound; about 4 minutes |
+| `run_ratio.py` | calls that settle only a comparison (Section 4.4, Table S1) |
+| `run_callback5.py` | Tables 7 and S2, resampling, size of the panel |
+| `run_callback3.py` | Tables 8 and S9: run it with `3000 4 94` and with `3000 8 98` (about 5 minutes each) |
+| `run_callback4.py` | Table S1 (reduced errors) and Table 2 (example with six experts) |
 | `run_rankings.py` | Table S3 (only rankings of the criteria are known) |
 | `run_callback.py` | the rule of Theorem 2 against a complete enumeration |
 | `run_lp_check.py` | the sorting rule against a linear programming solver, Theorem 2(c) |
-| `run_callback2.py`, `run_callback6.py` | simple rules on 200 random panels, random lists of ten |
-| `run_checks_text.py` | single statements of the text, Example 1 |
+| `run_callback2.py`, `run_callback6.py` | simple rules, margins against the most dangerous rival only; random lists of ten |
+| `run_checks_text.py` | single statements of the text, Example 2 |
 | `run_factor2.py`, `run_exp_gap.py` | Theorem 3 on random panels, ratio of the two margins |
 | `run_case.py` | writes `case_results.json`; run it before the next row |
 | `run_plan.py`, `run_noise.py`, `run_bias.py` | most harmful error pattern, random errors and shared bias (Table S5) |
@@ -63,9 +67,9 @@ Numbers with an S are in the supporting information of the article.
 | `run_countryset.py` | adding the countries ranked 11 to 15 |
 | `run_aviation.py` | second panel |
 
-The modules are `fast.py` (shifts and margins), `callback.py` (margin after confirmations, best call list) and `drsmaa.py` (reference implementation).
+The modules are `fast.py` (shifts and margins), `callback.py` (margin after confirmations, best call list against one rival), `verdict.py` (best call list against all rivals, margin for whole moves) and `drsmaa.py` (reference implementation).
 
-**Units.** `call_list.py`, `run_panel_numbers.py`, `run_callback4.py`, `run_callback5.py`, `run_checks_text.py` and `make_figure_1.py` print points of weight, as in the article. The other scripts print the l1-distance; 0.01 of l1-distance is 0.5 points.
+**Units.** `call_list.py`, `run_panel_numbers.py`, `run_callback4.py`, `run_callback5.py`, `run_checks_text.py`, `run_ratio.py`, `run_verdict.py` (parts 3 to 5) and `make_figure_1.py` print points of weight, as in the article. The other scripts print the l1-distance; 0.01 of l1-distance is 0.5 points.
 
 ## Data and sources
 
