@@ -2,7 +2,7 @@
 
 Code and data for the article *Which Experts Should Be Asked Again? Safety Margins for Group Decisions With Multiple Criteria* by Hoang Nam Nguyen (University of Science, Vietnam National University, Ho Chi Minh City, Viet Nam; ORCID [0000-0001-7743-0779](https://orcid.org/0000-0001-7743-0779)).
 
-A panel of experts has weighed the criteria of a decision and a winner has emerged. The program in this folder tells you
+A panel of experts has weighed the criteria of a decision and a winner has emerged. The program in this folder implements the algorithm RECALL (Robust Expert CALL List) of the article. It solves the robust expert selection (RES) problem and tells you
 
 - how safe the winner is: the average error of the stated weights, in points per expert, below which the winner is certain to stay first;
 - which experts to ask again when there is time for a few more calls;
@@ -48,13 +48,15 @@ Numbers with an S are in the supporting information of the article.
 
 | Script | Result |
 |---|---|
-| `run_panel_numbers.py` | margins of both panels, call list, margins after the calls (Tables 5, 6 and S7) |
+| `run_panel_numbers.py` | margins of both panels, interval margins (Appendix A), call list, margins after the calls (Tables 4, 5 and S7) |
 | `make_figure_1.py` | Figure 1 |
-| `run_verdict.py` | all rivals together: Proposition 1 and the check against complete enumeration, 200 random panels (Section 4.8, Table S8), margins for whole moves, examples with two rivals (Table 4) and with an infinite bound; about 4 minutes |
+| `make_figure_2.py` | Figure 2: function of Theorem 2, margins against every rival for 0 to 53 calls |
+| `make_figure_3.py` | Figure 3; it reads the saved results `verdict_panels.csv` (from `run_verdict.py`) and `callback_average_K4.json`, `callback_average_K8.json` (from `run_callback3.py`), which are included |
+| `run_verdict.py` | all rivals together: Proposition 1 and the check against complete enumeration, 200 random panels (Section 4.6, Table S8, Figure 3(a)), margins for whole moves, examples with two rivals (Table 3) and with an infinite bound; about 4 minutes |
 | `run_ratio.py` | calls that settle only a comparison (Section 4.4, Table S1) |
-| `run_callback5.py` | Tables 7 and S2, resampling, size of the panel |
-| `run_callback3.py` | Tables 8 and S9: run it with `3000 4 94` and with `3000 8 98` (about 5 minutes each) |
-| `run_callback4.py` | Table S1 (reduced errors) and Table 2 (example with six experts) |
+| `run_callback5.py` | Table S2, resampling, size of the panel |
+| `run_callback3.py` | Tables S9 and S10 and Figure 3(b): run it with `3000 4 94` and with `3000 8 98` (about 5 minutes each) |
+| `run_callback4.py` | Table S1 (reduced errors) and Table A1 in Appendix A (example with six experts) |
 | `run_rankings.py` | Table S3 (only rankings of the criteria are known) |
 | `run_callback.py` | the rule of Theorem 2 against a complete enumeration |
 | `run_lp_check.py` | the sorting rule against a linear programming solver, Theorem 2(c) |
@@ -69,7 +71,7 @@ Numbers with an S are in the supporting information of the article.
 
 The modules are `fast.py` (shifts and margins), `callback.py` (margin after confirmations, best call list against one rival), `verdict.py` (best call list against all rivals, margin for whole moves) and `drsmaa.py` (reference implementation).
 
-**Units.** `call_list.py`, `run_panel_numbers.py`, `run_callback4.py`, `run_callback5.py`, `run_checks_text.py`, `run_ratio.py`, `run_verdict.py` (parts 3 to 5) and `make_figure_1.py` print points of weight, as in the article. The other scripts print the l1-distance; 0.01 of l1-distance is 0.5 points.
+**Units.** `call_list.py`, `run_panel_numbers.py`, `run_callback4.py`, `run_callback5.py`, `run_checks_text.py`, `run_ratio.py`, `run_verdict.py` (parts 3 to 5), `make_figure_1.py` and `make_figure_2.py` print points of weight, as in the article. The other scripts print the l1-distance; 0.01 of l1-distance is 0.5 points.
 
 ## Data and sources
 

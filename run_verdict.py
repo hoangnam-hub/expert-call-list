@@ -1,6 +1,7 @@
 """The verdict as a whole (all rivals at once).
 1. integer program and optimality check against a complete enumeration of all lists, objective = smallest margin over all rivals;
-2. the 200 random panels of Section 4.8: how often the check holds, size of the gap, gain of best, random and nearest-first lists;
+2. the 200 random panels of Section 4.6: how often the check holds, size of the gap, gain of best, random and nearest-first lists
+   (written to verdict_panels.csv for Figure 3);
 3. the logistics panel and the aviation panel; 4. whole moves (nobody split); 5. the small example of the article;
 6. infinite bound U(K): the example with seven experts and random panels against complete enumeration."""
 import itertools, time
@@ -38,6 +39,8 @@ while cnt < 200:
         rd = np.mean([lead(e1, eB, rng.choice(50, K, replace=False)) for _ in range(20)]); t0 = time.time(); q = best_verdict(e1, eB, K); t1 = time.time() - t0
         if q["solved"]: tm.append(t1); sizes.append(q["size"]); hit += abs(q["search"] - q["value"]) < 1e-10; gap = max(gap, q["bound"] - q["value"])
         R[K].append([q["value"] / ms[k], q["start"] / ms[k], q["upper"] / ms[k], rd / ms[k], lead(e1, eB, near[:K]) / ms[k], q["check"], abs(q["start"] - q["value"]) < 1e-10, abs(q["upper"] - q["value"]) < 1e-10])
+np.savetxt("verdict_panels.csv", np.vstack([np.c_[np.full(200, K), np.array(R[K], float)] for K in R]), delimiter=",", fmt="%.6g", comments="",
+           header="calls,recall,closest_rival_list,upper_bound,random,simple_rule,check,closest_rival_list_optimal,bound_attained")     # factors: margin after the calls / margin before
 for K in R:
     a = np.array(R[K], float); f = a[:, 1] / a[:, 0]; g = a[:, 4] / a[:, 0]; u = a[:, 1] / a[:, 2]; no = a[:, 5] == 0
     print("   K = %2d: best factor median %.2f, quartiles %.2f and %.2f; random median %.2f; nearest-first median %.2f" % (K, np.median(a[:, 0]), *np.quantile(a[:, 0], [.25, .75]), np.median(a[:, 3]), np.median(a[:, 4])))
