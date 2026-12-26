@@ -1,0 +1,89 @@
+# Which Experts Should Be Asked Again?
+
+Code and data for the article *Which Experts Should Be Asked Again? Safety Margins for Group Decisions With Multiple Criteria* by Hoang Nam Nguyen (University of Science, Vietnam National University, Ho Chi Minh City, Viet Nam; ORCID [0000-0001-7743-0779](https://orcid.org/0000-0001-7743-0779)).
+
+A panel of experts has weighed the criteria of a decision and a winner has emerged. The program in this folder tells you
+
+- how safe the winner is: the average error of the stated weights, in points per expert, below which the winner is certain to stay first;
+- which experts to ask again when there is time for a few more calls;
+- which two criteria to discuss with each of them.
+
+## Use it for your own panel
+
+You need Python 3 with numpy, scipy and matplotlib:
+
+```
+pip install -r requirements.txt
+```
+
+Run all scripts from inside this folder. The example gives the call list of the article:
+
+```
+python call_list.py example_weights.csv example_scores.csv 10
+```
+
+The output begins with
+
+```
+Verdict: Germany is best for 71 of 107 experts.
+...
+Ask these 10 experts again.  If all confirm, the margin grows to 1.96 points.
+```
+
+For your own panel, replace the two files:
+
+| Input | Content |
+|---|---|
+| weights file | one row per expert: a name, then one weight per criterion |
+| scores file | one row per alternative: a name, then one score per criterion (larger is better) |
+| last number | how many experts can be asked again |
+
+The criteria must have the same names in both files.
+
+## Which script gives which result
+
+Numbers with an S are in the supporting information of the article.
+
+| Script | Result |
+|---|---|
+| `run_panel_numbers.py` | margins of both panels, call list, margins after the calls (Tables 4, 5 and S7) |
+| `make_figure_1.py` | Figure 1 |
+| `run_callback5.py` | Tables 6 and S2, resampling, size of the panel |
+| `run_callback3.py` | Table 7: run it with `3000 4 94` and with `3000 8 98` (about 5 minutes each) |
+| `run_callback4.py` | Table S1 (partial confirmations) and Table 2 (example with six experts) |
+| `run_rankings.py` | Table S3 (only rankings of the criteria are known) |
+| `run_callback.py` | the rule of Theorem 2 against a complete enumeration |
+| `run_lp_check.py` | the sorting rule against a linear programming solver, Theorem 2(c) |
+| `run_callback2.py`, `run_callback6.py` | simple rules on 200 random panels, random lists of ten |
+| `run_checks_text.py` | single statements of the text, Example 1 |
+| `run_factor2.py`, `run_exp_gap.py` | Theorem 3 on random panels, ratio of the two margins |
+| `run_case.py` | writes `case_results.json`; run it before the next row |
+| `run_plan.py`, `run_noise.py`, `run_bias.py` | most harmful error pattern, random errors and shared bias (Table S5) |
+| `run_rounding.py`, `run_aviation_rounding.py` | effect of rounded scores and weights (the first takes about 7 minutes) |
+| `run_countryset.py` | adding the countries ranked 11 to 15 |
+| `run_aviation.py` | second panel |
+
+The modules are `fast.py` (shifts and margins), `callback.py` (margin after confirmations, best call list) and `drsmaa.py` (reference implementation).
+
+**Units.** `call_list.py`, `run_panel_numbers.py`, `run_callback4.py`, `run_callback5.py`, `run_checks_text.py` and `make_figure_1.py` print points of weight, as in the article. The other scripts print the l1-distance; 0.01 of l1-distance is 0.5 points.
+
+## Data and sources
+
+| File | Content | Source |
+|---|---|---|
+| `weights_vanroekel2017.csv` | weights of 107 logistics experts | van Roekel (2017), Appendix C |
+| `lpi2016_top15.csv` | component scores of the Logistics Performance Index 2016 | Arvis et al. (2016), World Bank |
+| `weights_vansanten2024_local.csv` | weights of 10 aviation stakeholders | van Santen (2024), Figure G.1 |
+| `scores_vansanten2024.csv` | scores of three aviation technologies | van Santen (2024), Chapter 7 |
+| `example_weights.csv`, `example_scores.csv` | the logistics panel in the format of `call_list.py` | the first two files |
+
+The numbers were transcribed from these publications. If you use them, please cite the original sources:
+
+- Arvis, J.-F., Saslavsky, D., Ojala, L., Shepherd, B., Busch, C., Raj, A., & Naula, T. (2016). *Connecting to compete 2016: Trade logistics in the global economy*. World Bank. https://doi.org/10.1596/24598
+- Rezaei, J., van Roekel, W. S., & Tavasszy, L. (2018). Measuring the relative importance of the logistics performance index indicators using Best Worst Method. *Transport Policy, 68*, 158–169. https://doi.org/10.1016/j.tranpol.2018.05.007
+- van Roekel, W. S. (2017). *Improving the Logistics Performance Index (LPI) by assigning weights to its six core components, using the Best-Worst Method* [Master's thesis, Delft University of Technology].
+- van Santen, T. (2024). *Determining stakeholders' preferences towards sustainable aviation technologies: A Bayesian best-worst method in assessing sustainable aviation technologies preferences* [Master's thesis, Delft University of Technology].
+
+## License
+
+The code is under the MIT License (see `LICENSE`). The license does not cover the data files; the rights to the data stay with the original sources.
